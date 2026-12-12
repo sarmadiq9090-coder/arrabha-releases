@@ -1,6 +1,6 @@
-# Third-party notices: Arrabha 1.2.0
+# Third-party notices: Arrabha 1.3.0
 
-Arrabha (عرّبها) is distributed with the third-party components below. Each keeps its own licence; the licence texts are in `licenses/` here and inside the installation (the app folder `arrabha\licenses`, the fonts' own licence files, and every Python package's `*.dist-info`). Generated from `THIRD_PARTY.md` by `tools/make_notices.py`; tools and models that the app downloads later at your request are not in the installer and are listed in the app's own notices.
+Arrabha (عرّبها) is distributed with the third-party components below. Each keeps its own licence; the licence texts are in `licenses/` here and inside the installation (the app folder `arrabha\licenses`, the fonts' own licence files, and every Python package's `*.dist-info`). Generated from `THIRD_PARTY.md` by `tools/make_notices.py`; tools and models that the app downloads later at your request are not in the installer and are listed in the app's own notices; those new in 1.3.0 are also listed below.
 
 
 ## Committed binary files: origin, licence, sha256
@@ -67,12 +67,22 @@ Refreshed only from a pinned commit by `tools/refresh_steamdb_rules.py`, which c
 | `arrabha/detect/steamdb_rules.ini` | SteamDatabase/FileDetectionRuleSets `rules.ini` at commit `243cf741921d2c8fd6b844f83831edf4692cf788` (2026-04-02), unmodified: 401 file-name rules, 299 tags (Engine 129, SDK 118, Evidence 23, AntiCheat 16, Launcher 10, Emulator 2, Container 1); read by `arrabha/detect/steamdb.py`, pin in its `PIN` / `RULES_SHA256` | MIT (`arrabha/licenses/steamdb-FileDetectionRuleSets-MIT.txt`) | `719633617b1cbb394c837203889414bba6c6b310d6e6229c0e70efa5c2b2507d` |
 
 
+## Data files taken from other projects (selected fields)
+
+Refreshed only from a pinned commit by `tools/refresh_awacy.py`, which checks the upstream file's sha256 before writing.
+
+| File | Origin | Licence | sha256 |
+|---|---|---|---|
+| `arrabha/detect/awacy_games.json` | AreWeAntiCheatYet/AreWeAntiCheatYet `games.json` at commit `4e999a073a4da561b3aebfc68259fc08ed39ae08` (read 2026-12-12; upstream sha256 `0814988b0dee11b00525814cea2fd75be5e61f425834822b688b75f5711ac5ad`), three fields kept (Steam app id, name, anti-cheats) of the 677 Steam games that name an anti-cheat; the Linux `status` field is not used; read by `arrabha/detect/awacy.py` (stricter-only anti-cheat evidence), pin in its `PIN` / `UPSTREAM_SHA256` / `FILE_SHA256` | MIT, Copyright (c) 2021 Starz0r, Curve (`arrabha/licenses/AreWeAntiCheatYet-MIT.txt`) | `5e5b6ad4364dc2579a3c63f46a52fe6558f11440cbea498fab8a3e8c3c0faec3` (LF bytes) |
+
+
 ### Python packages in this installer (from the release's SBOM)
 
 | Package | Version | Licence |
 |---|---|---|
 | _tkinter.pyd, tcl86t.dll, tk86t.dll, zlib1.dll (CPython 3.12.3) |  | PSF-2.0 |
 | archspec | 0.2.8 | Apache-2.0 OR MIT |
+| AreWeAntiCheatYet (code or text under AreWeAntiCheatYet-MIT.txt) |  | MIT |
 | astc-encoder-py | 0.1.12 | MIT License |
 | attrs | 26.1.0 | MIT |
 | brotli | 1.2.1 | MIT |
@@ -128,9 +138,21 @@ Refreshed only from a pinned commit by `tools/refresh_steamdb_rules.py`, which c
 | winrt-windows-storage-streams | 4!10.0.28000.2957 | MIT |
 | zstandard | 0.25.0 | BSD-3-Clause |
 
+## Downloaded by the app at run time (not in the installer)
+
+New in 1.3.0. These programs and files are not in the installer. The app fetches each one only when you use the feature named in the row, checks its size and sha256 before use, and refuses any other bytes. Each keeps its own licence, which is shipped with the download or is the project's published licence; the licence texts are not copied into `licenses/` here because nothing below is part of the installer.
+
+| Part | Origin | Licence | Integrity |
+|---|---|---|---|
+| cloudflared 2026.11.0, Windows amd64 (`arrabha/remote.py` `CLOUDFLARED`), downloaded only when you turn on «تحكّم من الهاتف» → «من أي مكان» (phone control, off by default); makes the free Cloudflare quick tunnel (no account) and runs as a child of the app while that is on | `https://github.com/cloudflare/cloudflared/releases/download/2026.11.0/cloudflared-windows-amd64.exe` | Apache-2.0 (Cloudflare; run as a separate program, never bundled) | sha256 `d5c1d82031da6253dcdcff64c944cd0fe063016edeb2e4fd088075fc9bd52d0a` |
+| Syncthing v2.1.7, Windows amd64 (`syncthing.exe` and its `LICENSE.txt` only), the internet link of «حواسيبي» (sharing translation work between your own PCs; `arrabha/farm/sync.py`): fetched only when you link a second PC; runs hidden with its own config folder, control page on 127.0.0.1 only, relay-only by default, no usage or crash reports, no auto-upgrade; only the shared folders of the feature are synchronised | `https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-windows-amd64-v2.1.7.zip` (14,281,765 bytes), the project's own GitHub release | MPL-2.0 (not modified; run as a separate program) | zip sha256 `3ce7da770f546a8d02b65b2e7ee31f2a3b8b7c3f990ede045590cca4172ecfe1` (= the GitHub asset digest and the release's signed `sha256sum.txt.asc`); `syncthing.exe` sha256 `cd9aea20afda2b9bdba5aff2e6ac964ed5c2e741ed4ceb48ad9e1be096ca7891`, checked before every start |
+| llama.cpp b12823, CUDA 12.4 x64 build and its CUDA runtime (`llama-b12823-bin-win-cuda-12.4-x64.zip`, `cudart-llama-bin-win-cuda-12.4-x64.zip`), fetched only on a helper PC of «حواسيبي» whose main PC runs the CUDA build | `https://github.com/ggml-org/llama.cpp/releases/download/b12823/` (370,264,480 and 391,443,627 bytes) | MIT (llama.cpp); the CUDA runtime DLLs: NVIDIA CUDA Toolkit EULA (redistributable runtime, as shipped by llama.cpp) | sha256 `5e850de49760bf246dd6a080a3a8a6cbc5d230ba0fda315a97a0570312b6f1d8` / `8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6` (= GitHub asset digests) |
+| Gemma 4 26B-A4B-it MTP drafter, `mtp-gemma-4-26B-A4B-it.gguf` (optional speed setting «مسودة أسرع»): fetched only while that setting is on and the main model is the QAT build it belongs to | Hugging Face `unsloth/gemma-4-26B-A4B-it-qat-GGUF` at commit `7b92b5b28818151e8669af2e45e88d6086f490dd` (251,939,328 bytes) | Gemma Terms of Use (Google) | sha256 `7272d97595f0d4c74bd7b623492b7dbdaafd8b7c72f329a8270ba4eca68f768a` |
+
 ## Licence texts
 
 - [`licenses/Almarai-OFL.txt`](licenses/Almarai-OFL.txt)
+- [`licenses/AreWeAntiCheatYet-MIT.txt`](licenses/AreWeAntiCheatYet-MIT.txt)
 - [`licenses/Cairo-OFL.txt`](licenses/Cairo-OFL.txt)
 - [`licenses/LGPL-2.1.txt`](licenses/LGPL-2.1.txt)
 - [`licenses/MIT.txt`](licenses/MIT.txt)

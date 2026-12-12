@@ -18,10 +18,10 @@
 بجانب كل ملف تثبيت ملف `.sha256` فيه بصمته. في PowerShell:
 
 ```powershell
-Get-FileHash .\Arrabha-Setup-1.2.0.exe -Algorithm SHA256
+Get-FileHash .\Arrabha-Setup-1.3.0.exe -Algorithm SHA256
 ```
 
-يجب أن تطابق البصمةُ الظاهرة ما في الملف `Arrabha-Setup-1.2.0.exe.sha256`. إن اختلفت فلا تشغّل الملف.
+يجب أن تطابق البصمةُ الظاهرة ما في الملف `Arrabha-Setup-1.3.0.exe.sha256`. إن اختلفت فلا تشغّل الملف.
 
 ## التحديث تلقائي
 
