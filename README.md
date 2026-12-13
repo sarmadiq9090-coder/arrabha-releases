@@ -18,10 +18,13 @@
 بجانب كل ملف تثبيت ملف `.sha256` فيه بصمته. في PowerShell:
 
 ```powershell
-Get-FileHash .\Arrabha-Setup-1.3.0.exe -Algorithm SHA256
+Get-FileHash .\Arrabha-Setup-1.4.0.exe -Algorithm SHA256
 ```
 
-يجب أن تطابق البصمةُ الظاهرة ما في الملف `Arrabha-Setup-1.3.0.exe.sha256`. إن اختلفت فلا تشغّل الملف.
+يجب أن تطابق البصمةُ الظاهرة ما في الملف `Arrabha-Setup-1.4.0.exe.sha256`. إن اختلفت فلا تشغّل الملف.
+
+## تطبيق الهاتف (أندرويد)
+«عرّبها على الهاتف» تطبيق صغير اختياري يفتح برنامج الحاسوب من هاتفك. نزّل ملف `arrabha-remote-<الإصدار>.apk` من صفحة الإصدارات (الإصدار الذي يبدأ وسمه بـ`remote-v`)، ثبّته، ثم في البرنامج على الحاسوب: «الإعدادات» ← «تحكّم من الهاتف» ← شغّله واربط هاتفك. بلا حساب ولا إعلانات ولا تتبّع.
 
 ## التحديث تلقائي
 
@@ -58,3 +61,5 @@ Arrabha by FastKiwi: Free for personal use. No warranty.
   To send one, read the file first, then post it on the
   [issues page](https://github.com/sarmadiq9090-coder/arrabha-releases/issues).
 - **Third-party components:** [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), licence texts in `licenses/`.
+
+The optional Android companion (`arrabha-remote-<version>.apk`, releases tagged `remote-v…`) opens the desktop app from your phone: no account, ads or tracking. Pair it from Settings → «تحكّم من الهاتف».

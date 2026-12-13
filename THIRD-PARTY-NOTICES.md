@@ -1,4 +1,4 @@
-# Third-party notices: Arrabha 1.3.0
+# Third-party notices: Arrabha 1.4.0
 
 Arrabha (عرّبها) is distributed with the third-party components below. Each keeps its own licence; the licence texts are in `licenses/` here and inside the installation (the app folder `arrabha\licenses`, the fonts' own licence files, and every Python package's `*.dist-info`). Generated from `THIRD_PARTY.md` by `tools/make_notices.py`; tools and models that the app downloads later at your request are not in the installer and are listed in the app's own notices; those new in 1.3.0 are also listed below.
 
@@ -148,6 +148,10 @@ New in 1.3.0. These programs and files are not in the installer. The app fetches
 | Syncthing v2.1.7, Windows amd64 (`syncthing.exe` and its `LICENSE.txt` only), the internet link of «حواسيبي» (sharing translation work between your own PCs; `arrabha/farm/sync.py`): fetched only when you link a second PC; runs hidden with its own config folder, control page on 127.0.0.1 only, relay-only by default, no usage or crash reports, no auto-upgrade; only the shared folders of the feature are synchronised | `https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-windows-amd64-v2.1.7.zip` (14,281,765 bytes), the project's own GitHub release | MPL-2.0 (not modified; run as a separate program) | zip sha256 `3ce7da770f546a8d02b65b2e7ee31f2a3b8b7c3f990ede045590cca4172ecfe1` (= the GitHub asset digest and the release's signed `sha256sum.txt.asc`); `syncthing.exe` sha256 `cd9aea20afda2b9bdba5aff2e6ac964ed5c2e741ed4ceb48ad9e1be096ca7891`, checked before every start |
 | llama.cpp b12823, CUDA 12.4 x64 build and its CUDA runtime (`llama-b12823-bin-win-cuda-12.4-x64.zip`, `cudart-llama-bin-win-cuda-12.4-x64.zip`), fetched only on a helper PC of «حواسيبي» whose main PC runs the CUDA build | `https://github.com/ggml-org/llama.cpp/releases/download/b12823/` (370,264,480 and 391,443,627 bytes) | MIT (llama.cpp); the CUDA runtime DLLs: NVIDIA CUDA Toolkit EULA (redistributable runtime, as shipped by llama.cpp) | sha256 `5e850de49760bf246dd6a080a3a8a6cbc5d230ba0fda315a97a0570312b6f1d8` / `8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6` (= GitHub asset digests) |
 | Gemma 4 26B-A4B-it MTP drafter, `mtp-gemma-4-26B-A4B-it.gguf` (optional speed setting «مسودة أسرع»): fetched only while that setting is on and the main model is the QAT build it belongs to | Hugging Face `unsloth/gemma-4-26B-A4B-it-qat-GGUF` at commit `7b92b5b28818151e8669af2e45e88d6086f490dd` (251,939,328 bytes) | Gemma Terms of Use (Google) | sha256 `7272d97595f0d4c74bd7b623492b7dbdaafd8b7c72f329a8270ba4eca68f768a` |
+
+## Arrabha Remote for Android (the optional phone app, a separate APK)
+
+The APK contains these libraries, each under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0): AndroidX Core, Activity, Fragment, Lifecycle, SwipeRefreshLayout, Biometric, WorkManager and CameraX (The Android Open Source Project); Kotlin standard library and kotlinx.coroutines (JetBrains); ZXing core 3.5.3 (ZXing authors). No Google Play Services.
 
 ## Licence texts
 
